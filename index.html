@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>DC Airline Loyalty Route Map</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="shell">
+      <section class="map-pane" aria-label="Flight route map">
+        <div id="map"></div>
+      </section>
+
+      <aside class="control-panel" aria-label="Route controls">
+        <div class="eyebrow">Washington, DC</div>
+        <h1>American or United?</h1>
+        <p class="lede">Nonstop routes from DCA and IAD, grouped by loyalty-program usefulness.</p>
+
+        <div class="program-control">
+          <label class="program-label" for="program-select">Loyalty view</label>
+          <div class="program-switch" aria-label="Loyalty program">
+            <button class="program-option is-active" data-program="aa" type="button">American + partners</button>
+            <button class="program-option" data-program="ua" type="button">United + partners</button>
+            <button class="program-option" data-program="dl" type="button">Delta + partners</button>
+            <button class="program-option" data-program="both" type="button">All</button>
+          </div>
+          <select id="program-select" aria-label="Loyalty program dropdown">
+            <option value="aa">American + partners</option>
+            <option value="ua">United + partners</option>
+            <option value="dl">Delta + partners</option>
+            <option value="both">All programs</option>
+          </select>
+        </div>
+
+        <div class="filters" aria-label="Airport filters">
+          <label><input type="checkbox" data-origin="DCA" checked> DCA</label>
+          <label><input type="checkbox" data-origin="IAD" checked> IAD</label>
+          <label><input type="checkbox" id="hide-seasonal"> Skip seasonal and future routes</label>
+        </div>
+
+        <label class="search-label" for="route-search">Search destinations or carriers</label>
+        <input id="route-search" type="search" placeholder="Try Tokyo, Charlotte, Aer Lingus">
+
+        <div class="stats" aria-live="polite">
+          <div><strong id="stat-destinations">0</strong><span>destinations</span></div>
+          <div><strong id="stat-routes">0</strong><span>route entries</span></div>
+          <div><strong id="stat-carriers">0</strong><span>carriers</span></div>
+        </div>
+
+        <div class="insight" id="insight"></div>
+
+        <div class="legend" aria-label="Map legend">
+          <span><i class="legend-line aa"></i> American + partners</span>
+          <span><i class="legend-line ua"></i> United + partners</span>
+          <span><i class="legend-line dl"></i> Delta + partners</span>
+          <span><i class="legend-dot"></i> Multiple eligible carriers</span>
+        </div>
+
+        <div class="route-list-wrap">
+          <div class="list-heading">
+            <h2>Destinations</h2>
+            <span id="list-count"></span>
+          </div>
+          <ol class="route-list" id="route-list"></ol>
+        </div>
+
+        <details class="sources">
+          <summary>Sources and assumptions</summary>
+          <p id="source-note"></p>
+          <ul id="source-list"></ul>
+        </details>
+      </aside>
+    </main>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    <script src="routes-data.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
